@@ -107,7 +107,7 @@ dragon-sport-studio/
 │   └── dashboard.js      Dashboard y CSV
 ├── assets/images/        62 fotos de Pexels, logo e íconos
 ├── vendor/               Bootstrap y fuentes
-├── docs/                 Informe, guion, manual y registro de pruebas
+├── docs/                 Informe, manual, presentación y registro de pruebas
 ├── RECURSOS.md           Origen y licencia de cada imagen
 └── CHANGELOG.md          Cambios por versión
 ```
