@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | Dragon Sport Studio</title>
+  <meta name="description" content="Dragon Sport Studio: uniformes deportivos personalizados en Guayaquil.">
+  <link rel="icon" href="assets/images/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/pedidos.css">
+  <script src="js/datos.js"></script>
+  <script src="js/base.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#contenido">Saltar al contenido</a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-xl barra" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="assets/images/logo/logo.svg" alt=""><span class="marca">Dragon Sport Studio</span></a>
+        <div class="d-flex gap-2 align-items-center order-xl-last">
+          <a class="btn btn-barra btn-sm carrito-icono" id="linkCarrito" href="carrito.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 12H7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="d-none d-sm-inline">Carrito</span> <span class="badge globo" id="globoCarrito" hidden>0</span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="personalizador.html">Personalizar</a></li>
+            <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+            <li class="nav-item"><a class="nav-link" href="rastrear.html">Rastrear</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="admin.html">Admin</a></li>
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          </ul>
+          <form class="buscador-global d-flex gap-2 my-2 my-xl-0 me-xl-2" action="index.html" role="search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+            <input class="form-control form-control-sm" type="search" name="buscar" placeholder="Buscar" aria-label="Buscar camisetas">
+          </form>
+          <button class="btn btn-barra btn-sm me-xl-2 mb-2 mb-xl-0" id="btnTema" type="button">Modo oscuro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="contenido">
+  <main class="container py-5">
+    <h1 class="mb-2">Administración</h1>
+    <p class="text-secondary texto-ancho mb-4">Panel de demostración. No tiene inicio de sesión: los datos se guardan solo en este navegador y cualquiera que lo use puede verlos.</p>
+    <ul class="nav nav-tabs mb-4" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" id="tabProductos" data-bs-toggle="tab" data-bs-target="#panelProductos" type="button" role="tab" aria-controls="panelProductos" aria-selected="true">Productos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="tabPedidos" data-bs-toggle="tab" data-bs-target="#panelPedidos" type="button" role="tab" aria-controls="panelPedidos" aria-selected="false">Pedidos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="tabRespaldo" data-bs-toggle="tab" data-bs-target="#panelRespaldo" type="button" role="tab" aria-controls="panelRespaldo" aria-selected="false">Respaldo</button></li>
+    </ul>
+    <div class="tab-content">
+      <section class="tab-pane show active" id="panelProductos" role="tabpanel" aria-labelledby="tabProductos">
+        <div class="d-flex flex-wrap gap-2 align-items-end mb-3">
+          <button class="btn btn-fuego" type="button" id="btnNuevo">Nuevo producto</button>
+          <div class="ms-auto" style="min-width:240px">
+            <label class="form-label" for="buscarProducto">Buscar producto</label>
+            <input class="form-control" type="search" id="buscarProducto">
+          </div>
+        </div>
+        <div class="panel table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Foto</th><th>Nombre</th><th>Deporte</th><th>Precio</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody id="tablaProductos"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="tab-pane" id="panelPedidos" role="tabpanel" aria-labelledby="tabPedidos">
+        <div class="row g-3 mb-3">
+          <div class="col-md-5"><label class="form-label" for="buscarPedido">Buscar por número o cliente</label><input class="form-control" type="search" id="buscarPedido"></div>
+          <div class="col-md-3"><label class="form-label" for="filtroEstado">Estado</label><select class="form-select" id="filtroEstado"><option value="">Todos</option></select></div>
+        </div>
+        <p class="text-secondary">Arrastra cada pedido a la columna que le toca, o cambia el estado en su lista.</p>
+        <div class="row g-3" id="tablero"></div>
+      </section>
+      <section class="tab-pane" id="panelRespaldo" role="tabpanel" aria-labelledby="tabRespaldo">
+        <div class="panel texto-ancho">
+          <p>Los datos viven en este navegador. Descarga una copia para no perderlos o para pasarlos a otra computadora.</p>
+          <button class="btn btn-fuego mb-4" type="button" id="btnRespaldo">Descargar respaldo</button>
+          <label class="form-label" for="archivoRespaldo">Restaurar desde un archivo</label>
+          <input class="form-control" type="file" id="archivoRespaldo" accept=".json,application/json">
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="tituloProducto" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <form class="modal-content" id="formProducto" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="tituloProducto">Nuevo producto</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <img class="w-100 rounded-3 mb-2" style="aspect-ratio:4/5;object-fit:cover" id="pFotoVista" alt="Foto del producto">
+              <div class="percha rounded-3" id="pVista"></div>
+            </div>
+            <div class="col-md-8"><div class="row">
+            <div class="col-12 mb-3">
+              <label class="form-label" for="pNombre">Nombre</label>
+              <input class="form-control" id="pNombre" maxlength="50">
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pDeporte">Deporte</label>
+              <select class="form-select" id="pDeporte"></select>
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pPrecio">Precio ($)</label>
+              <input class="form-control" type="number" id="pPrecio" min="0.01" max="500" step="0.01">
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pEstado">Disponibilidad</label>
+              <select class="form-select" id="pEstado"></select>
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pDiseno">Diseño del dibujo</label>
+              <select class="form-select" id="pDiseno"></select>
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pPrincipal">Color principal</label>
+              <input class="form-control form-control-color w-100" type="color" id="pPrincipal">
+            </div>
+            <div class="col-6 col-lg-4 mb-3">
+              <label class="form-label" for="pSecundario">Color secundario</label>
+              <input class="form-control form-control-color w-100" type="color" id="pSecundario">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="pFoto">Foto del catálogo</label>
+              <select class="form-select" id="pFoto"></select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="pSubir">O subir una foto propia</label>
+              <input class="form-control" type="file" id="pSubir" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="col-12 mb-3">
+              <label class="form-label" for="pDescripcion">Descripción</label>
+              <textarea class="form-control" id="pDescripcion" rows="2" maxlength="160"></textarea>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="pDestacado"><label class="form-check-label" for="pDestacado">Mostrar en "Los más pedidos"</label></div></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-borde" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-fuego">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalRespaldo" tabindex="-1" aria-labelledby="tituloRespaldo" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="tituloRespaldo">Restaurar respaldo</h2></div>
+        <div class="modal-body">El archivo tiene <strong id="resumenRespaldo"></strong>. Va a reemplazar lo que hay ahora en este navegador.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-borde" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarRespaldo">Reemplazar datos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalPedido" tabindex="-1" aria-labelledby="tituloPedido" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="tituloPedido">Pedido</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="detallePedido"></div>
+        <div class="modal-footer">
+          <a class="btn btn-borde" id="linkProduccion" href="produccion.html">Hoja de producción</a>
+          <a class="btn btn-fuego" id="linkComprobante" href="comprobante.html">Ver comprobante</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <footer class="pie pt-5 mt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 mb-3 text-decoration-none" href="index.html"><img src="assets/images/logo/logo.svg" alt="" width="40" height="40"><span class="marca text-white">Dragon Sport Studio</span></a>
+          <p class="mb-0">Uniformes deportivos personalizados para equipos de fútbol, básquet y vóley en Guayaquil.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2>Tienda</h2>
+          <ul><li><a href="index.html#catalogo">Catálogo</a></li><li><a href="personalizador.html">Personalizar</a></li><li><a href="equipo.html">Pedido de equipo</a></li><li><a href="rastrear.html">Rastrear pedido</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2>Entregas sin costo</h2>
+          <ul><li>City Mall</li><li>Mall del Sol</li><li>Urdesa</li><li>Universidad Católica</li><li>Universidad de Guayaquil</li></ul>
+        </div>
+        <div class="col-lg-3">
+          <h2>Contacto</h2>
+          <ul>
+            <li>WhatsApp: <a href="https://wa.me/593968909523" target="_blank" rel="noopener">096 890 9523</a></li>
+            <li>Guayaquil, Ecuador</li>
+            <li>Lunes a sábado, 9:00 a 19:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal d-flex flex-wrap justify-content-between gap-2 py-3">
+        <span>Proyecto integrador de Lenguaje de Programación Frontend, ISTLC 2026. Francisco Cruz y Luis Castro.</span>
+        <span>Fotos: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> (detalle en RECURSOS.md)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="tituloConfirmar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title fs-4" id="tituloConfirmar">Confirmar</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body" id="textoConfirmar"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-borde" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="mensajes"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/camiseta.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
